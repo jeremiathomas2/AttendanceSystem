@@ -148,8 +148,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/notifications', [SettingsManagementController::class, 'notifications'])->name('settings.notifications');
         Route::put('/notifications', [SettingsManagementController::class, 'updateNotifications']);
         Route::post('/notifications/mark-read', [SettingsManagementController::class, 'markNotificationsRead']);
-        Route::get('/notifications/count', [SettingsManagementController::class, 'getNotificationCount']);
-    Route::get('/api/notifications', [SettingsManagementController::class, 'getNotificationsApi']);
+        Route::get('/notifications/count', [SettingsManagementController::class, 'getNotificationCount'])->name('settings.notifications.count');
+    Route::get('/api/notifications', [SettingsManagementController::class, 'getNotificationsApi'])->name('settings.notifications.api');
         Route::get('/backup', [SettingsManagementController::class, 'backup'])->name('settings.backup');
         Route::post('/backup', [SettingsManagementController::class, 'createBackup']);
         Route::get('/system-info', [SettingsManagementController::class, 'getSystemInfo']);
